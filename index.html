@@ -1569,7 +1569,14 @@ function prepareRaportData(siswa, semester, tp, nilaiData, mapelData, absenData,
   function processTps(idMapel) {
     const tps = tpMapByMapel[idMapel] || [];
     if (tps.length > 0) {
-      const cleanTps = tps.map(t => { let c = String(t||'').trim(); if(c.startsWith("'")) c=c.substring(1).trim(); c=c.replace(/\r?\n|\r/g,' '); c=c.replace(/^peserta didik dapat\s*/i,'').trim(); return c; });
+      // ✅ BENAR (Satu baris utuh)
+const cleanTps = tps.map(t => { 
+  let c = String(t||'').trim(); 
+  if(c.startsWith("'")) c = c.substring(1).trim(); 
+  c = c.replace(/\r?\n|\r/g, ' '); 
+  c = c.replace(/^peserta didik dapat\s*/i, '').trim(); 
+  return c; 
+});
       let s = cleanTps.join(", ");
       if (s.length > 0) s = s.charAt(0).toLowerCase() + s.slice(1);
       return s;
