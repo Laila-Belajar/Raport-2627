@@ -353,7 +353,7 @@ body { background-color: #f4f6f9; font-family: 'Segoe UI', sans-serif; }
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 // ========== KONFIGURASI ==========
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwnU7HfzlSJkBZlZZDygWT6fK2hAEFSsZS4f1_cr1Vz1qSymki7PxLznxdIohTvgS1Mrg/exec";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxEjmtANX7sAwRHxMrh9SJZWxxm4TrQlI133EukqkoQtUaMdWP7teCwJtrW3DeIu2-L/exec";
 
 // ========== CACHE & STATE ==========
 let mapelCache = [], siswaCache = [], kelasCache = [], tpCache = [], absenCache = [], userCache = [];
@@ -1566,23 +1566,22 @@ function prepareRaportData(siswa, semester, tp, nilaiData, mapelData, absenData,
   };
   const tpMapByMapel = {};
   tpData.forEach(tp_item => { if (!tpMapByMapel[tp_item.id_mapel]) tpMapByMapel[tp_item.id_mapel] = []; tpMapByMapel[tp_item.id_mapel].push(tp_item.deskripsi_tp); });
-  function processTps(idMapel) {
-    const tps = tpMapByMapel[idMapel] || [];
-    if (tps.length > 0) {
-      // ✅ BENAR (Satu baris utuh)
-const cleanTps = tps.map(t => { 
-  let c = String(t||'').trim(); 
-  if(c.startsWith("'")) c = c.substring(1).trim(); 
-  c = c.replace(/\r?\n|\r/g, ' '); 
-  c = c.replace(/^peserta didik dapat\s*/i, '').trim(); 
-  return c; 
-});
-      let s = cleanTps.join(", ");
-      if (s.length > 0) s = s.charAt(0).toLowerCase() + s.slice(1);
-      return s;
-    }
-    return "";
+function processTps(idMapel) {
+  const tps = tpMapByMapel[idMapel] || [];
+  if (tps.length > 0) {
+    const cleanTps = tps.map(t => {
+      let c = String(t||'').trim();
+      if(c.startsWith("'")) c = c.substring(1).trim();
+      c = c.replace(/\r?\n|\r/g, ' '); // <-- PASTIKAN INI SATU BARIS UTUH TANPA ENTER
+      c = c.replace(/^peserta didik dapat\s*/i, '').trim();
+      return c;
+    });
+    let s = cleanTps.join(", ");
+    if (s.length > 0) s = s.charAt(0).toLowerCase() + s.slice(1);
+    return s;
   }
+  return "";
+}
   function processDesc(idMapel, tpString) {
     const desc = descData.find(d => String(d.id_siswa) === String(siswa.id_siswa) && String(d.id_mapel) === String(idMapel) && String(d.semester) === String(semester) && String(d.tahun_pelajaran) === String(tp));
     if (desc && desc.status_tp === 'Tercapai') return "Baik dalam memahami materi " + tpString;
